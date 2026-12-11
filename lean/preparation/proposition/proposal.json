@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Definitions as in the standard setup (numerical sets and semigroups, $PF(S)$, almost symmetric, symmetric sets, and $\\Phi$ defined by $D(S)=PF(S)\\setminus\\{F(S)\\}$, $G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$ for every proper numerical semigroup). Statement: (i) every proper symmetric numerical semigroup $S$ is almost symmetric and satisfies $\\Phi(S)=S$; in particular it lies in the image of $\\Phi$. (ii) Conversely, for a proper numerical semigroup $S$, $\\Phi(S)=S$ if and only if $S$ is symmetric.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Source §1: a numerical set is a cofinite subset of ℕ₀ containing 0.\ndef IsNumSet (U : Set ℕ) : Prop := 0 ∈ U ∧ (Uᶜ).Finite\n\n-- Source §1: a numerical semigroup is a numerical set closed under addition.\ndef IsNumSemigroup (S : Set ℕ) : Prop := IsNumSet S ∧ ∀ a ∈ S, ∀ b ∈ S, a + b ∈ S\n\n-- Source §1: proper means U ≠ ℕ₀.\ndef IsProper (U : Set ℕ) : Prop := U ≠ Set.univ\n\n-- Source §1: genus g(U) = |G(U)|, G(U) = ℕ₀ \\ U.\nnoncomputable def genus (U : Set ℕ) : ℕ := (Uᶜ).ncard\n\n-- Source §1: Frobenius number F(U) = max G(U).\nnoncomputable def frob (U : Set ℕ) : ℕ := sSup (Uᶜ)\n\n-- Source §1: PF(S) = {f ∈ G(S) : f + s ∈ S for every s ∈ S \\ {0}}.\ndef PF (S : Set ℕ) : Set ℕ := {f | f ∉ S ∧ ∀ s ∈ S, s ≠ 0 → f + s ∈ S}\n\n-- Source §1: type t(S) = |PF(S)|.\nnoncomputable def typ (S : Set ℕ) : ℕ := (PF S).ncard\n\n-- Source §1: proper numerical semigroup with 2 g(S) = F(S) + t(S).\ndef IsAlmostSymmetric (S : Set ℕ) : Prop :=\n  IsNumSemigroup S ∧ IsProper S ∧ 2 * genus S = frob S + typ S\n\n-- Source §1: deleted labels D(S) = PF(S) \\ {F(S)}.\ndef delSet (S : Set ℕ) : Set ℕ := PF S \\ {frob S}\n\n-- Source eq. (1): G(Φ(S)) = {r - |{d ∈ D(S) : d < r}| : r ∈ G(S) \\ D(S)}.\n-- (The ℕ subtraction never truncates: the counted d satisfy 1 ≤ d < r.)\ndef phiGaps (S : Set ℕ) : Set ℕ :=\n  {n | ∃ r, r ∉ S ∧ r ∉ delSet S ∧ n = r - {d | d ∈ delSet S ∧ d < r}.ncard}\n\n-- Source §1: Φ(S) (extended to every proper numerical semigroup) is the\n-- numerical set with gap set (1).\ndef phi (S : Set ℕ) : Set ℕ := (phiGaps S)ᶜ\n\n-- Source §1: a proper numerical set U is symmetric if exactly one of a, F(U) - a\n-- belongs to U for every integer 0 ≤ a ≤ F(U).\ndef IsSymNumSet (U : Set ℕ) : Prop :=\n  IsNumSet U ∧ IsProper U ∧ ∀ a, a ≤ frob U → (a ∈ U ↔ frob U - a ∉ U)\n\ndef wishpool_target_prop : Prop :=\n  (∀ S : Set ℕ, IsNumSemigroup S → IsSymNumSet S → IsAlmostSymmetric S ∧ phi S = S) ∧\n  (∀ S : Set ℕ, IsNumSemigroup S → IsProper S → (phi S = S ↔ IsSymNumSet S))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-565e968494824b92e0a54a8123c966572064aa14",
+  "reading": {
+    "en": {
+      "contribution": "For a symmetric semigroup the only pseudo-Frobenius number is its Frobenius number, so the set of deleted rows is empty and no row is deleted, giving that the map fixes the semigroup and that the semigroup is almost symmetric. The converse uses the genus and Frobenius shift identities together with the standard pseudo-Frobenius argument.",
+      "credit": "Ma and Zhang. Original source authors: Haobo Ma, Wenlin Zhang.",
+      "motivation": "It shows every symmetric numerical semigroup is attained by the row-deletion map and characterizes the fixed points of the extended map; this was not posed by Delgado, Süer and Yeşil.",
+      "statement": "Definitions as in the standard setup (numerical sets and semigroups, $PF(S)$, almost symmetric, symmetric sets, and $\\Phi$ defined by $D(S)=PF(S)\\setminus\\{F(S)\\}$, $G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$ for every proper numerical semigroup). Statement: (i) every proper symmetric numerical semigroup $S$ is almost symmetric and satisfies $\\Phi(S)=S$; in particular it lies in the image of $\\Phi$. (ii) Conversely, for a proper numerical semigroup $S$, $\\Phi(S)=S$ if and only if $S$ is symmetric.",
+      "title": "Symmetric semigroups are exactly the fixed points of the extended Φ"
+    },
+    "zh": {
+      "contribution": "对称半群唯一的伪 Frobenius 数是其 Frobenius 数，故被删行之集为空，不删行，从而映射固定该半群，且该半群几乎对称。逆命题借助亏格与 Frobenius 数平移恒等式及标准的伪 Frobenius 数论证。",
+      "credit": "Ma 与 Zhang。 原始来源作者：Haobo Ma、Wenlin Zhang。",
+      "motivation": "它表明每个对称数值半群都被行删除映射取到，并刻画了扩展映射的不动点；这一点并非 Delgado、Süer 与 Yeşil 所提。",
+      "statement": "定义同标准设定（数值集与数值半群、$PF(S)$、几乎对称、对称集，以及对每个真数值半群由 $D(S)=PF(S)\\setminus\\{F(S)\\}$、$G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$ 定义的 $\\Phi$）。命题：(i) 每个真对称数值半群 $S$ 都是几乎对称的且满足 $\\Phi(S)=S$，特别地它在 $\\Phi$ 的像中。(ii) 反之，对真数值半群 $S$，$\\Phi(S)=S$ 当且仅当 $S$ 对称。",
+      "title": "对称半群恰为扩展 Φ 的不动点"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043810-E0BF-SymmetricSemigroupsAreExactlyTheFixedPointsOfTheExtended",
+  "review_scope": {
+    "boundary_cases": "Includes S = N_0 \\ {1} (F = 1).",
+    "correspondence": {
+      "conclusion": "Proper symmetric numerical semigroups are almost symmetric and fixed by Φ (hence in the image); among proper numerical semigroups, the fixed points of the extended map are exactly the symmetric ones.",
+      "correspondence": "Part (i) says that every numerical semigroup that is a symmetric numerical set (and so proper by `IsSymNumSet`) is almost symmetric and fixed by `phi`. Part (ii) says that among proper numerical semigroups `phi S = S ↔ IsSymNumSet S`, which is the fixed-point characterization of the extended map. The middle sentence ('occurs in the image') follows directly from (i), so leaving it out loses nothing.",
+      "definitions": "As in c1; the extended map Φ is defined by eq. (1) for every proper numerical semigroup.",
+      "hypotheses": "S a proper numerical semigroup.",
+      "reviewer": "site-review-Fmuiv1AaHpvaKsdCVyfAvv6GWNIHvsg6DQNBRd-3Uhk",
+      "scope": "Original curated target direct-a34d738d67e2a2649e37a723 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Definitions as in the standard setup (numerical sets and semigroups, $PF(S)$, almost symmetric, symmetric sets, and $\\Phi$ defined by $D(S)=PF(S)\\setminus\\{F(S)\\}$, $G(\\Phi(S))=\\{r-|\\{d\\in D(S):d<r\\}| : r\\in G(S)\\setminus D(S)\\}$ for every proper numerical semigroup). Statement: (i) every proper symmetric numerical semigroup $S$ is almost symmetric and satisfies $\\Phi(S)=S$; in particular it lies in the image of $\\Phi$. (ii) Conversely, for a proper numerical semigroup $S$, $\\Phi(S)=S$ if and only if $S$ is symmetric."
+    },
+    "dependencies": "Genus and Frobenius shift identities eq. (2); the standard PF argument.",
+    "domains": "S ⊆ N_0.",
+    "nonvacuity": "⟨3,4⟩ and ⟨2,2h+1⟩ are proper symmetric numerical semigroups (source).",
+    "preparer": "site-publication-565e968494824b92e0a54a8123c966572064aa14",
+    "reviewer": "site-review-Fmuiv1AaHpvaKsdCVyfAvv6GWNIHvsg6DQNBRd-3Uhk",
+    "source_sha256": "f4459ce7f39df1b503103c843e367465196e97485dc4d03f2dc8f17f21b28c23",
+    "target_digest": "5c9efc993836a7b190dd2115ac9bb1aa6d335dd55b90506426f91184ce728574"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 180–183",
+    "path": "README.md",
+    "prior_credit": "Ma and Zhang.",
+    "revision": "565e968494824b92e0a54a8123c966572064aa14",
+    "sha256": "f4459ce7f39df1b503103c843e367465196e97485dc4d03f2dc8f17f21b28c23"
+  },
+  "source_digest": "f4459ce7f39df1b503103c843e367465196e97485dc4d03f2dc8f17f21b28c23",
+  "sources": {
+    "README.md": {
+      "sha256": "f4459ce7f39df1b503103c843e367465196e97485dc4d03f2dc8f17f21b28c23"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Source §1: a numerical set is a cofinite subset of ℕ₀ containing 0.\ndef IsNumSet (U : Set ℕ) : Prop := 0 ∈ U ∧ (Uᶜ).Finite\n\n-- Source §1: a numerical semigroup is a numerical set closed under addition.\ndef IsNumSemigroup (S : Set ℕ) : Prop := IsNumSet S ∧ ∀ a ∈ S, ∀ b ∈ S, a + b ∈ S\n\n-- Source §1: proper means U ≠ ℕ₀.\ndef IsProper (U : Set ℕ) : Prop := U ≠ Set.univ\n\n-- Source §1: genus g(U) = |G(U)|, G(U) = ℕ₀ \\ U.\nnoncomputable def genus (U : Set ℕ) : ℕ := (Uᶜ).ncard\n\n-- Source §1: Frobenius number F(U) = max G(U).\nnoncomputable def frob (U : Set ℕ) : ℕ := sSup (Uᶜ)\n\n-- Source §1: PF(S) = {f ∈ G(S) : f + s ∈ S for every s ∈ S \\ {0}}.\ndef PF (S : Set ℕ) : Set ℕ := {f | f ∉ S ∧ ∀ s ∈ S, s ≠ 0 → f + s ∈ S}\n\n-- Source §1: type t(S) = |PF(S)|.\nnoncomputable def typ (S : Set ℕ) : ℕ := (PF S).ncard\n\n-- Source §1: proper numerical semigroup with 2 g(S) = F(S) + t(S).\ndef IsAlmostSymmetric (S : Set ℕ) : Prop :=\n  IsNumSemigroup S ∧ IsProper S ∧ 2 * genus S = frob S + typ S\n\n-- Source §1: deleted labels D(S) = PF(S) \\ {F(S)}.\ndef delSet (S : Set ℕ) : Set ℕ := PF S \\ {frob S}\n\n-- Source eq. (1): G(Φ(S)) = {r - |{d ∈ D(S) : d < r}| : r ∈ G(S) \\ D(S)}.\n-- (The ℕ subtraction never truncates: the counted d satisfy 1 ≤ d < r.)\ndef phiGaps (S : Set ℕ) : Set ℕ :=\n  {n | ∃ r, r ∉ S ∧ r ∉ delSet S ∧ n = r - {d | d ∈ delSet S ∧ d < r}.ncard}\n\n-- Source §1: Φ(S) (extended to every proper numerical semigroup) is the\n-- numerical set with gap set (1).\ndef phi (S : Set ℕ) : Set ℕ := (phiGaps S)ᶜ\n\n-- Source §1: a proper numerical set U is symmetric if exactly one of a, F(U) - a\n-- belongs to U for every integer 0 ≤ a ≤ F(U).\ndef IsSymNumSet (U : Set ℕ) : Prop :=\n  IsNumSet U ∧ IsProper U ∧ ∀ a, a ≤ frob U → (a ∈ U ↔ frob U - a ∉ U)\n\ndef wishpool_target_prop : Prop :=\n  (∀ S : Set ℕ, IsNumSemigroup S → IsSymNumSet S → IsAlmostSymmetric S ∧ phi S = S) ∧\n  (∀ S : Set ℕ, IsNumSemigroup S → IsProper S → (phi S = S ↔ IsSymNumSet S))\n",
+    "state": "preparing",
+    "target_digest": "5c9efc993836a7b190dd2115ac9bb1aa6d335dd55b90506426f91184ce728574"
+  },
+  "target_id": "proposition"
+}
